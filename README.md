@@ -6,13 +6,15 @@ Monolito modular.
 
 ## Alcance (MVP)
 
-| Módulo	| Funcionalidad |
+| Módulo | Funcionalidad |
+|---|---|
+| **AUTH** | Registro, inicio y cierre de sesión, renovación de sesión, cambio de contraseña y de correo, desactivación de cuenta |
+| **USERS** | Perfil propio y búsqueda de usuarios 												|
+| **PROJECTS** | Crear, listar, consultar, editar, eliminar lógicamente, papelera, restaurar, transferir propiedad y eliminar permanentemente |
+| **MEMBERS** | Agregar, consultar, cambiar rol, retirar y abandonar el proyecto (roles: propietario, administrador, miembro, observador) |
+| **TASKS** | Crear, listar, consultar, editar, asignar, cambiar estado y eliminar |
 
-| **AUTH**	| Registro, inicio y cierre de sesión, renovación de sesión, cambio de contraseña y de correo, desactivación de cuenta 		|
-| **USERS** 	| Perfil propio y búsqueda de usuarios 												|
-| **PROJECTS** 	| Crear, listar, consultar, editar, eliminar lógicamente, papelera, restaurar, transferir propiedad y eliminar permanentemente 	|
-| **MEMBERS** 	| Agregar, consultar, cambiar rol, retirar y abandonar el proyecto (roles: propietario, administrador, miembro, observador) 	|
-| **TASKS** 	| Crear, listar, consultar, editar, asignar, cambiar estado y eliminar 								|
+**Roles del projecto:** propietario, administrador, miembro y observador.
 
 **Fuera del MVP:** equipos e historial de actividad.
 
