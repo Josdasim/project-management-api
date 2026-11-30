@@ -3,7 +3,7 @@ import uuid
 import pytest
 
 from src.modules.tasks.infrastructure.models import Task as TaskModel
-from tests.modules.projects.conftest import PROJECTS_URL, access_token, bearer, create
+from tests.modules.projects.conftest import PROJECTS_URL, bearer, create
 
 
 def create_task(client, token, project_id, data):

@@ -7,17 +7,11 @@ from src.modules.auth.infrastructure.models import Account as AccountModel
 from src.modules.auth.public import AccountStatus
 from src.modules.projects.domain.enums import ProjectRole
 from src.modules.projects.infrastructure.models import ProjectMember as ProjectMemberModel
+from tests.conftest import PROJECTS_URL, REGISTER_URL, USER, bearer, login_token
 from tests.modules.projects.conftest import (
-    PROJECTS_URL,
-    REGISTER_URL,
-    USER,
-    access_token,
     add_member,
-    bearer,
     create,
     get_project,
-    login_token,
-    other_token,
 )
 
 

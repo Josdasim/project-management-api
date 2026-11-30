@@ -7,12 +7,10 @@ from src.modules.tasks.domain.enums import TaskStatus
 from src.modules.tasks.infrastructure.models import Task as TaskModel
 from tests.modules.projects.conftest import (
     PROJECTS_URL,
-    access_token,
     add_member,
     bearer,
-    other_token,
 )
-from tests.modules.tasks.conftest import new_task, project, set_status
+from tests.modules.tasks.conftest import new_task, set_status
 
 
 def get_task(client, token, project_id, task_id):

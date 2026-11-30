@@ -3,14 +3,10 @@ from datetime import UTC, datetime
 import pytest
 
 from src.modules.projects.domain.enums import ProjectRole
+from tests.conftest import PROJECTS_URL, bearer
 from tests.modules.projects.conftest import (
-    PROJECTS_URL,
-    access_token,
     add_member,
-    bearer,
     get_project,
-    other_token,
-    third_token,
 )
 
 

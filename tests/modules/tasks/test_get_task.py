@@ -6,15 +6,12 @@ from sqlalchemy import select
 
 from src.modules.projects.domain.enums import ProjectRole
 from src.modules.projects.infrastructure.models import Project as ProjectModel
+from tests.conftest import PROJECTS_URL, bearer
 from tests.modules.projects.conftest import (
-    PROJECTS_URL,
-    access_token,
     add_member,
-    bearer,
     create,
-    other_token,
 )
-from tests.modules.tasks.conftest import new_task, project
+from tests.modules.tasks.conftest import new_task
 
 
 def get_task(client, token, project_id, task_id):

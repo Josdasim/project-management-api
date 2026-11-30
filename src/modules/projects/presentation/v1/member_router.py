@@ -14,7 +14,6 @@ from src.modules.projects.domain.exceptions import (
     MemberAlreadyExistsError,
     MemberNotFoundError,
     MemberUserNotFoundError,
-    ProjectNameAlreadyExistsError,
     ProjectNotFoundError,
     ProjectPermissionDeniedError,
 )
@@ -54,9 +53,11 @@ def add_member(
             status.HTTP_403_FORBIDDEN, "No tienes permiso para modificar este proyecto"
         ) from None
     except MemberUserNotFoundError:
-        raise HTTPException(status.HTTP_404_NOT_FOUND, "Usuario no encontrado")
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Usuario no encontrado") from None
     except MemberAlreadyExistsError:
-        raise HTTPException(status.HTTP_409_CONFLICT, "El usuario ya es miembro del proyecto")
+        raise HTTPException(
+            status.HTTP_409_CONFLICT, "El usuario ya es miembro del proyecto"
+        ) from None
     return MemberResponse(
         username=added.username, role=added.member.role, joined_at=added.member.joined_at
     )

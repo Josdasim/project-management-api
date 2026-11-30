@@ -1,14 +1,11 @@
 import pytest
 
 from src.modules.projects.domain.enums import ProjectRole
+from tests.conftest import PROJECTS_URL, bearer
 from tests.modules.projects.conftest import (
-    PROJECTS_URL,
-    access_token,
     add_member,
-    bearer,
     create,
     get_project,
-    other_token,
 )
 
 

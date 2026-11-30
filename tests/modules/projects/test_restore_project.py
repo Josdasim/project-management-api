@@ -1,16 +1,13 @@
 import pytest
 from sqlalchemy import select
 
-from src.modules.auth.infrastructure.models import Account as AccountModel
 from src.modules.auth.domain.enums import AccountStatus
+from src.modules.auth.infrastructure.models import Account as AccountModel
 from src.modules.projects.domain.enums import ProjectRole
+from tests.conftest import PROJECTS_URL, bearer
 from tests.modules.projects.conftest import (
-    PROJECTS_URL,
-    access_token,
     add_member,
-    bearer,
     create,
-    other_token,
 )
 
 

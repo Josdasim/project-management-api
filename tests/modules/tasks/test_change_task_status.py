@@ -8,15 +8,12 @@ from src.modules.projects.domain.enums import ProjectRole
 from src.modules.projects.infrastructure.models import Project as ProjectModel
 from src.modules.tasks.domain.enums import TaskStatus
 from src.modules.tasks.infrastructure.models import Task as TaskModel
+from tests.conftest import PROJECTS_URL, bearer
 from tests.modules.projects.conftest import (
-    PROJECTS_URL,
-    access_token,
     add_member,
-    bearer,
     create,
-    other_token,
 )
-from tests.modules.tasks.conftest import new_task, project, set_status
+from tests.modules.tasks.conftest import new_task, set_status
 
 
 def change_status(client, token, project_id, task_id, status):

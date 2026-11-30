@@ -7,17 +7,10 @@ from src.modules.auth.infrastructure.models import RefreshToken as RefreshTokenM
 from src.modules.projects.domain.enums import ProjectRole
 from src.modules.projects.infrastructure.models import Project as ProjectModel
 from src.modules.projects.infrastructure.models import ProjectMember as ProjectMemberModel
+from tests.conftest import LOGIN_URL, OTHER_USER, PROJECTS_URL, REGISTER_URL, USER, bearer
 from tests.modules.projects.conftest import (
-    LOGIN_URL,
-    OTHER_USER,
-    PROJECTS_URL,
-    REGISTER_URL,
-    USER,
-    access_token,
     add_member,
-    bearer,
     create,
-    other_token,
 )
 
 DEACTIVATE_URL = "/api/v1/auth/deactivate"

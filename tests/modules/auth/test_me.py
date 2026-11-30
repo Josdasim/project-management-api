@@ -5,9 +5,8 @@ from src.core.config import settings
 from src.modules.auth.domain.enums import AccountStatus
 from src.modules.auth.infrastructure.models import Account as AccountModel
 from src.modules.auth.infrastructure.token_provider import JwtTokenProvider
+from tests.conftest import LOGIN_URL, REGISTER_URL, bearer
 
-REGISTER_URL = "/api/v1/auth/register"
-LOGIN_URL = "/api/v1/auth/login"
 ME_URL = "/api/v1/auth/me"
 USER = {
     "username": "dana_01",
@@ -15,10 +14,6 @@ USER = {
     "password": "passdedana01",
     "first_name": "Dana",
 }
-
-
-def bearer(token):
-    return {"Authorization": f"Bearer {token}"}
 
 
 def login_token(client, username):

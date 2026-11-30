@@ -8,9 +8,8 @@ from src.modules.auth.domain.enums import AccountStatus
 from src.modules.auth.infrastructure.models import Account as AccountModel
 from src.modules.auth.infrastructure.models import RefreshToken as RefreshTokenModel
 from src.modules.auth.infrastructure.token_provider import JwtTokenProvider
+from tests.conftest import LOGIN_URL, REGISTER_URL
 
-REGISTER_URL = "/api/v1/auth/register"
-LOGIN_URL = "/api/v1/auth/login"
 USER = {
     "username": "Maria_rosario_01",
     "email": "correo_maria@rosario.com",
@@ -87,7 +86,7 @@ def test_identificar_cuenta_access_token(client, registered, db):
 
 # RNF-SEC-01-CA-01
 def test_guardar_refresh_token_como_hash(client, registered, db):
-    generated_refresh_token = log_in(client, "maria_rosario_01").json()["refresh_token"]
+    log_in(client, "maria_rosario_01").json()["refresh_token"]
 
     stored = db.scalar(select(RefreshTokenModel))
 

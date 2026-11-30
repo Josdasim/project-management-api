@@ -1,22 +1,11 @@
 from datetime import UTC, datetime
 
 import pytest
-from sqlalchemy import select
 
-from src.modules.auth.infrastructure.models import Account as AccountModel
 from src.modules.projects.domain.enums import ProjectRole
-from src.modules.projects.infrastructure.models import Project as ProjectModel
-from src.modules.projects.infrastructure.models import ProjectMember as ProjectMemberModel
+from tests.conftest import PROJECTS_URL, REGISTER_URL, USER, bearer, login_token
 from tests.modules.projects.conftest import (
-    PROJECTS_URL,
-    REGISTER_URL,
-    USER,
-    access_token,
     add_member,
-    bearer,
-    login_token,
-    other_token,
-    project,
 )
 
 USERS_ME_URL = "/api/v1/users/me"
