@@ -4,9 +4,8 @@ from sqlalchemy import select
 from src.modules.auth.domain.enums import AccountStatus
 from src.modules.auth.infrastructure.models import Account as AccountModel
 from src.modules.auth.infrastructure.models import RefreshToken as RefreshTokenModel
+from tests.conftest import LOGIN_URL, REGISTER_URL
 
-REGISTER_URL = "/api/v1/auth/register"
-LOGIN_URL = "/api/v1/auth/login"
 REFRESH_URL = "/api/v1/auth/refresh"
 LOGOUT_URL = "/api/v1/auth/logout"
 USER = {

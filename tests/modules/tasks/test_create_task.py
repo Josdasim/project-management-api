@@ -8,15 +8,9 @@ from src.modules.auth.public import AccountStatus
 from src.modules.projects.domain.enums import ProjectRole
 from src.modules.projects.infrastructure.models import Project as ProjectModel
 from src.modules.tasks.infrastructure.models import Task as TaskModel
+from tests.conftest import PROJECTS_URL, bearer
 from tests.modules.projects.conftest import (
-    PROJECTS_URL,
-    access_token,
     add_member,
-    bearer,
-    create,
-    other_token,
-    project,
-    third_token,
 )
 
 

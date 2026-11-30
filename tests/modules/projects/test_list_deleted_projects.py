@@ -1,13 +1,10 @@
 import pytest
 
 from src.modules.projects.domain.enums import ProjectRole
+from tests.conftest import PROJECTS_URL, bearer
 from tests.modules.projects.conftest import (
-    PROJECTS_URL,
-    access_token,
     add_member,
-    bearer,
     create,
-    other_token,
 )
 
 DELETED_URL = f"{PROJECTS_URL}/deleted"

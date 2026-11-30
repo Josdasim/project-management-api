@@ -2,14 +2,7 @@ import pytest
 from sqlalchemy import select
 
 from src.modules.auth.infrastructure.models import Account as AccountModel
-from tests.modules.projects.conftest import (
-    LOGIN_URL,
-    OTHER_USER,
-    USER,
-    access_token,
-    bearer,
-    other_token,
-)
+from tests.conftest import LOGIN_URL, OTHER_USER, USER, bearer
 
 EMAIL_URL = "/api/v1/auth/email"
 ME_URL = "/api/v1/auth/me"

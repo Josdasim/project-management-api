@@ -1,10 +1,7 @@
 from datetime import datetime
 from typing import Annotated
-from uuid import UUID
 
-from pydantic import (
-    BaseModel, ConfigDict, EmailStr, Field, StringConstraints, AfterValidator
-)
+from pydantic import AfterValidator, BaseModel, ConfigDict, EmailStr, Field, StringConstraints
 
 from src.modules.auth.domain.enums import AccountStatus
 
@@ -17,14 +14,15 @@ NameStr = Annotated[
     str, StringConstraints(strip_whitespace=True, min_length=1, max_length=NAME_MAX)
 ]
 
+
 def _check_email_lenght(value: str) -> str:
     if len(value) > EMAIL_MAX:
         raise ValueError(f"El correo no puede superar {EMAIL_MAX} caracteres")
     return value
 
-LimitedEmail = Annotated[
-    EmailStr, AfterValidator(_check_email_lenght)
-]
+
+LimitedEmail = Annotated[EmailStr, AfterValidator(_check_email_lenght)]
+
 
 class RegisterRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")

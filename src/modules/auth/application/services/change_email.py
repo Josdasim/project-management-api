@@ -13,9 +13,7 @@ class ChangeEmailService:
         self._hasher = hasher
         self._unit_work = unit_work
 
-    def change_email(
-        self, *, account: Account, current_password: str, new_email: str
-    ) -> Account:
+    def change_email(self, *, account: Account, current_password: str, new_email: str) -> Account:
         if not self._hasher.verify(current_password, account.password_hash):
             raise InvalidCurrentPasswordError
 

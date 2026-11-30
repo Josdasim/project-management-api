@@ -120,10 +120,7 @@ def get_deactivate_account_service(
     )
 
 
-def get_change_email_service(
-        db: Annotated[Session, Depends(get_db)]
-) -> ChangeEmailService:
+def get_change_email_service(db: Annotated[Session, Depends(get_db)]) -> ChangeEmailService:
     return ChangeEmailService(
-        account=SqlAlchemyAccountRepository(db), 
-        hasher=ArgonPasswordHasher(), unit_work=db
+        account=SqlAlchemyAccountRepository(db), hasher=ArgonPasswordHasher(), unit_work=db
     )

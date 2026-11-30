@@ -58,11 +58,11 @@ def register(
     except UsernameAlreadyExistsError:
         raise HTTPException(
             status.HTTP_409_CONFLICT, "El nombre de usuario ya esta registrado"
-            ) from None
+        ) from None
     except EmailAlreadyExistsError:
         raise HTTPException(
             status.HTTP_409_CONFLICT, "El correo electronico ya esta registrado"
-            ) from None
+        ) from None
 
     return RegisterResponse(
         username=result.account.username,

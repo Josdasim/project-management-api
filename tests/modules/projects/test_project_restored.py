@@ -1,5 +1,5 @@
-from tests.modules.projects.conftest import PROJECTS_URL, access_token, bearer
-from tests.modules.tasks.conftest import new_task, project
+from tests.conftest import PROJECTS_URL, bearer
+from tests.modules.tasks.conftest import new_task
 
 
 # MOD-01

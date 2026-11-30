@@ -7,14 +7,10 @@ from src.modules.projects.domain.enums import ProjectRole
 from src.modules.projects.infrastructure.models import Project as ProjectModel
 from src.modules.projects.infrastructure.models import ProjectMember as ProjectMemberModel
 from src.modules.tasks.infrastructure.models import Task as TaskModel
+from tests.conftest import PROJECTS_URL, USER, bearer
 from tests.modules.projects.conftest import (
-    PROJECTS_URL,
-    USER,
-    access_token,
     add_member,
-    bearer,
     create,
-    other_token,
 )
 from tests.modules.tasks.conftest import new_task
 
@@ -59,7 +55,7 @@ def test_eliminar_las_membresias_y_las_tareas_del_proyecto(
     client, access_token, other_token, db, project
 ):
     add_member(db, "Mi Proyecto", "otro_username", ProjectRole.MEMBER)
-    
+
     new_task(client, access_token, project["id"], title="Tarea 1", assigned_to="otro_username")
     new_task(client, access_token, project["id"], title="Tarea 2")
     assert count(db, ProjectMemberModel, project["id"]) == 2

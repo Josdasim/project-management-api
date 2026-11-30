@@ -1,4 +1,3 @@
-import uuid
 from datetime import UTC, datetime
 
 import pytest
@@ -7,12 +6,10 @@ from sqlalchemy import select
 from src.modules.projects.domain.enums import ProjectRole
 from src.modules.projects.infrastructure.models import Project as ProjectModel
 from src.modules.tasks.domain.enums import TaskStatus
+from tests.conftest import PROJECTS_URL, bearer
 from tests.modules.projects.conftest import (
-    PROJECTS_URL,
     add_member,
-    bearer,
     create,
-    other_token,
 )
 from tests.modules.tasks.conftest import new_task, set_status
 

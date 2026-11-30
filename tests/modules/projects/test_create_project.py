@@ -9,7 +9,7 @@ from src.modules.projects.infrastructure.models import ProjectMember as ProjectM
 from src.modules.projects.infrastructure.repositories.project_member_repository import (
     SqlAlchemyProjectMemberRepository,
 )
-from tests.modules.projects.conftest import PROJECTS_URL, access_token, bearer, other_token
+from tests.conftest import PROJECTS_URL, bearer
 
 
 def create(client, token, **data):

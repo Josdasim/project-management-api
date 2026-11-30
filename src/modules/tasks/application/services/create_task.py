@@ -13,7 +13,7 @@ from src.modules.tasks.application.assignee import validate_assignee
 from src.modules.tasks.application.interfaces.task_repository import TaskRepository
 from src.modules.tasks.domain.entities import Task, TaskDetail
 from src.modules.tasks.domain.enums import TaskPriority
-from src.modules.tasks.domain.exceptions import InvalidAssigneeError, TaskPermissionDeniedError
+from src.modules.tasks.domain.exceptions import TaskPermissionDeniedError
 
 
 class CreateTaskService:

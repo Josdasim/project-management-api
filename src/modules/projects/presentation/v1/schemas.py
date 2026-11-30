@@ -4,7 +4,7 @@ from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, StringConstraints, field_validator
 
-from src.core.pagination import PageResponse, PaginationParams
+from src.core.pagination import PaginationParams
 from src.modules.projects.domain.enums import ProjectRole, ProjectStatus
 
 NAME_MAX = 100
