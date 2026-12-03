@@ -184,7 +184,7 @@ Todos tienen la contraseña `ContraseñaSegura-2026`.
 
 | Usuario | Nombre | Correo | Rol en "Sitio web corporativo" |
 |---|---|---|---|
-| ana_lopez | Ana López | ana.perez@example.com | Propietario |
+| ana_lopez | Ana López | ana.lopez@example.com | Propietario |
 | carlos_rojas | Carlos Rojas | carlos.rojas@example.com | Miembro |
 | dana_01 | Dana Pérez | dana.perez@example.com | Administradora |
 
