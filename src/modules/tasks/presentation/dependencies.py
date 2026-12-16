@@ -4,8 +4,8 @@ from fastapi import Depends
 from sqlalchemy.orm import Session
 
 from src.core.database import get_db
-from src.modules.auth.public import SqlAlchemyAccountRepository
-from src.modules.projects.public import (
+from src.modules.auth.public_dependencies import SqlAlchemyAccountRepository
+from src.modules.projects.public_dependencies import (
     SqlAlchemyProjectMemberRepository,
     SqlAlchemyProjectRepository,
 )

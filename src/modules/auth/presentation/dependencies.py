@@ -24,7 +24,7 @@ from src.modules.auth.infrastructure.repositories.refresh_token_repository impor
     SqlAlchemyRefreshTokenRepository,
 )
 from src.modules.auth.infrastructure.token_provider import JwtTokenProvider
-from src.modules.users.public import SqlAlchemyUserRepository
+from src.modules.users.public_dependencies import SqlAlchemyUserRepository
 
 bearer_scheme = HTTPBearer(auto_error=False)
 

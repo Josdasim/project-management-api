@@ -4,7 +4,6 @@ from fastapi import Depends
 from sqlalchemy.orm import Session
 
 from src.core.database import get_db
-from src.modules.auth.public import SqlAlchemyAccountRepository
 from src.modules.projects.application.services.add_member import AddMemberService
 from src.modules.projects.application.services.change_member_role import ChangeMemberRoleService
 from src.modules.projects.application.services.create_project import CreateProjectService
@@ -30,7 +29,8 @@ from src.modules.projects.infrastructure.repositories.project_repository import 
     SqlAlchemyProjectRepository,
 )
 from src.modules.tasks.public import SqlAlchemyMemberTaskUnassigner
-from src.modules.users.public import SqlAlchemyUserRepository
+from src.modules.auth.public_dependencies import SqlAlchemyAccountRepository
+from src.modules.users.public_dependencies import SqlAlchemyUserRepository
 
 
 def get_create_project_service(db: Annotated[Session, Depends(get_db)]) -> CreateProjectService:

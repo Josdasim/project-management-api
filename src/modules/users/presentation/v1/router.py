@@ -2,7 +2,8 @@ from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 
-from src.modules.auth.public import Account, get_current_account
+from src.modules.auth.public import Account
+from src.modules.auth.public_dependencies import get_current_account
 from src.modules.users.application.services.get_profile import GetProfileService
 from src.modules.users.application.services.search_users import SearchUsersService
 from src.modules.users.application.services.update_profile import UpdateProfileService

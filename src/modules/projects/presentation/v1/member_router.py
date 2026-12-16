@@ -4,7 +4,8 @@ from uuid import UUID
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 
 from src.core.pagination import PageResponse
-from src.modules.auth.public import Account, get_current_account
+from src.modules.auth.public import Account
+from src.modules.auth.public_dependencies import get_current_account
 from src.modules.projects.application.services.add_member import AddMemberService
 from src.modules.projects.application.services.change_member_role import ChangeMemberRoleService
 from src.modules.projects.application.services.leave_project import LeaveProjectService
