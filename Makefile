@@ -37,6 +37,12 @@ check-format:
 # Correr revisiones de lint y formato
 check-quality: check-format check
 
+# Correr pruebas unitarias
+test-unit:
+	@mkdir -p ${REPORTS_DIR}
+	pytest tests/unit \
+		--junitxml=$(REPORTS_DIR)/unit-tests.xml
+
 # Correr servidor de desarrollo de FastAPI
 run-dev: 
 	uvicorn src.main:app --reload
@@ -45,6 +51,6 @@ run-dev:
 clean:
 	rm -rf $(REPORTS_DIR)
 	find . -type f -name '*.pyc' -delete
-	find . -type f -name '__pycache__' -delete
+	find . -type d -name '__pycache__' -delete
 	rm -rf .ruff_cache
 	rm -rf .pytest_cache

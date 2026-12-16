@@ -40,7 +40,7 @@ def run_migrations_offline() -> None:
     script output.
 
     """
-    url = config.get_main_option("sqlalchemy.url")
+    url = config.get_main_option("sqlalchemy.url")  # noqa F841
     context.configure(
         url=settings.database_url,
         target_metadata=target_metadata,
