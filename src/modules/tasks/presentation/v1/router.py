@@ -4,7 +4,8 @@ from uuid import UUID
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 
 from src.core.pagination import PageResponse
-from src.modules.auth.public import Account, get_current_account
+from src.modules.auth.public import Account
+from src.modules.auth.public_dependencies import get_current_account
 from src.modules.projects.public import ProjectNotFoundError
 from src.modules.tasks.application.services.assign_task import AssignTaskService
 from src.modules.tasks.application.services.change_task_status import ChangeTaskStatusService

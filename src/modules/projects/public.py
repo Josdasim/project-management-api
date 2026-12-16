@@ -5,20 +5,12 @@ from src.modules.projects.application.interfaces.project_repository import Proje
 from src.modules.projects.domain.entities import ProjectMember, ProjectWithRole
 from src.modules.projects.domain.enums import ProjectRole
 from src.modules.projects.domain.exceptions import ProjectNotFoundError
-from src.modules.projects.infrastructure.repositories.project_member_repository import (
-    SqlAlchemyProjectMemberRepository,
-)
-from src.modules.projects.infrastructure.repositories.project_repository import (
-    SqlAlchemyProjectRepository,
-)
 
 __all__ = [
     "ProjectMember",
-    "ProjectMemberRepository",
+    "ProjectWithRole",
+    "ProjectRole",
     "ProjectNotFoundError",
     "ProjectRepository",
-    "ProjectRole",
-    "ProjectWithRole",
-    "SqlAlchemyProjectMemberRepository",
-    "SqlAlchemyProjectRepository",
+    "ProjectMemberRepository",
 ]

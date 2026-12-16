@@ -4,7 +4,7 @@ from fastapi import Depends
 from sqlalchemy.orm import Session
 
 from src.core.database import get_db
-from src.modules.auth.public import SqlAlchemyAccountRepository
+from src.modules.auth.public_dependencies import SqlAlchemyAccountRepository
 from src.modules.users.application.services.get_profile import GetProfileService
 from src.modules.users.application.services.search_users import SearchUsersService
 from src.modules.users.application.services.update_profile import UpdateProfileService
