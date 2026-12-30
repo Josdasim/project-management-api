@@ -43,6 +43,12 @@ test-unit:
 	pytest tests/unit \
 		--junitxml=$(REPORTS_DIR)/unit-tests.xml
 
+# Correr pruebas de integracion
+test-integration:
+	@mkdir -p ${REPORTS_DIR}
+	pytest tests/integration \
+		--junitxml=$(REPORTS_DIR)/integration-tests.xml
+
 # Correr servidor de desarrollo de FastAPI
 run-dev: 
 	uvicorn src.main:app --reload
