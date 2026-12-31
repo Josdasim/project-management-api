@@ -6,8 +6,7 @@ from src.modules.auth.application.interfaces.account_repository import AccountRe
 from src.modules.auth.application.interfaces.password_hasher import PasswordHasher
 from src.modules.auth.domain.entities import Account
 from src.modules.auth.domain.exceptions import EmailAlreadyExistsError, UsernameAlreadyExistsError
-from src.modules.users.application.interfaces.user_repository import UserRepository
-from src.modules.users.domain.entities import User
+from src.modules.users.public import User, UserRepository
 
 
 @dataclass(frozen=True)
