@@ -50,14 +50,18 @@ class UpdateTaskService:
         if task.status in (TaskStatus.COMPLETED, TaskStatus.CANCELLED):
             raise TaskNotEditableError
 
-        if "title" in changes:
-            task.title = changes["title"]
-        if "description" in changes:
-            task.description = changes["description"]
-        if "priority" in changes:
-            task.priority = changes["priority"]
+        try:
+            if "title" in changes:
+                task.title = changes["title"]
+            if "description" in changes:
+                task.description = changes["description"]
+            if "priority" in changes:
+                task.priority = changes["priority"]
 
-        updated = self._task.update(task)
-        self._unit_work.commit()
+            updated = self._task.update(task)
+            self._unit_work.commit()
+        except Exception:
+            self._unit_work.rollback()
+            raise
 
         return to_details(self._account, [updated])[0]

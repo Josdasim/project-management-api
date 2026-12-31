@@ -24,6 +24,10 @@ class ChangeEmailService:
         if self._account.email_exists(new_email):
             raise EmailAlreadyExistsError
 
-        updated = self._account.update_email(account.id, new_email)
-        self._unit_work.commit()
+        try:
+            updated = self._account.update_email(account.id, new_email)
+            self._unit_work.commit()
+        except Exception:
+            self._unit_work.rollback()
+            raise
         return updated

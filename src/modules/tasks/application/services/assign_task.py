@@ -63,10 +63,16 @@ class AssignTaskService:
         if task.status in (TaskStatus.COMPLETED, TaskStatus.CANCELLED):
             raise TaskNotEditableError
 
-        task.assigned_to = (
+        assignee = (
             None if assigned_to is None else validate_assignee(self._member, project_id, account)
         )
-        updated = self._task.update(task)
-        self._unit_work.commit()
+
+        try:
+            task.assigned_to = assignee
+            updated = self._task.update(task)
+            self._unit_work.commit()
+        except Exception:
+            self._unit_work.rollback()
+            raise
 
         return to_details(self._account, [updated])[0]

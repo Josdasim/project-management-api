@@ -48,23 +48,30 @@ class AddMemberService:
 
         now = datetime.now(UTC)
         existing = self._member.get_by_project_and_user(project_id, account.user_id)
-        if existing is None:
-            member = self._member.add(
-                ProjectMember(
-                    id=uuid7(),
-                    project_id=project_id,
-                    user_id=account.user_id,
-                    role=role,
-                    joined_at=now,
-                )
-            )
-        elif existing.left_at is None:
-            raise MemberAlreadyExistsError
-        else:
-            existing.role = role
-            existing.joined_at = now
-            existing.left_at = None
-            member = self._member.update(existing)
 
-        self._unit_work.commit()
+        if existing is not None and existing.left_at is None:
+            raise MemberAlreadyExistsError
+
+        try:
+            if existing is None:
+                member = self._member.add(
+                    ProjectMember(
+                        id=uuid7(),
+                        project_id=project_id,
+                        user_id=account.user_id,
+                        role=role,
+                        joined_at=now,
+                    )
+                )
+            else:
+                existing.role = role
+                existing.joined_at = now
+                existing.left_at = None
+                member = self._member.update(existing)
+
+            self._unit_work.commit()
+        except Exception:
+            self._unit_work.rollback()
+            raise
+
         return MemberWithUsername(member=member, username=account.username)

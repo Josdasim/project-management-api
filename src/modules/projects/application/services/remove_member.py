@@ -50,7 +50,11 @@ class RemoveMemberService:
         if actor.role == ProjectRole.ADMIN and target.role == ProjectRole.ADMIN:
             raise ProjectPermissionDeniedError
 
-        target.left_at = datetime.now(UTC)
-        self._member.update(target)
-        self._tasks.unassign_member_tasks(project_id, account.user_id)
-        self._unit_work.commit()
+        try:
+            target.left_at = datetime.now(UTC)
+            self._member.update(target)
+            self._tasks.unassign_member_tasks(project_id, account.user_id)
+            self._unit_work.commit()
+        except Exception:
+            self._unit_work.rollback()
+            raise

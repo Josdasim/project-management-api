@@ -26,17 +26,21 @@ class CreateProjectService:
         if self._project.name_exists(owner_id, name):
             raise ProjectNameAlreadyExistsError
 
-        project = self._project.add(
-            Project(id=uuid.uuid7(), owner_id=owner_id, name=name, description=description)
-        )
-        self._member.add(
-            ProjectMember(
-                id=uuid.uuid7(),
-                project_id=project.id,
-                user_id=owner_id,
-                role=ProjectRole.OWNER,
-                joined_at=datetime.now(UTC),
+        try:
+            project = self._project.add(
+                Project(id=uuid.uuid7(), owner_id=owner_id, name=name, description=description)
             )
-        )
-        self._unit_work.commit()
+            self._member.add(
+                ProjectMember(
+                    id=uuid.uuid7(),
+                    project_id=project.id,
+                    user_id=owner_id,
+                    role=ProjectRole.OWNER,
+                    joined_at=datetime.now(UTC),
+                )
+            )
+            self._unit_work.commit()
+        except Exception:
+            self._unit_work.rollback()
+            raise
         return project

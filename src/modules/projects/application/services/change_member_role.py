@@ -49,7 +49,11 @@ class ChangeMemberRoleService:
         if actor.role == ProjectRole.ADMIN and ProjectRole.ADMIN in (target.role, role):
             raise ProjectPermissionDeniedError
 
-        target.role = role
-        updated = self._member.update(target)
-        self._unit_work.commit()
+        try:
+            target.role = role
+            updated = self._member.update(target)
+            self._unit_work.commit()
+        except Exception:
+            self._unit_work.rollback()
+            raise
         return MemberWithUsername(member=updated, username=account.username)

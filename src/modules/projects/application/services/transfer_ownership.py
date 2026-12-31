@@ -51,15 +51,19 @@ class TransferOwnershipService:
             raise ProjectNameAlreadyExistsError
 
         previous = self._member.get_by_project_and_user(project_id, actor_id)
-        previous.role = ProjectRole.ADMIN
-        self._member.update(previous)
+        try:
+            previous.role = ProjectRole.ADMIN
+            self._member.update(previous)
 
-        target.role = ProjectRole.OWNER
-        self._member.update(target)
+            target.role = ProjectRole.OWNER
+            self._member.update(target)
 
-        project.owner_id = account.user_id
-        self._project.change_owner(project_id, account.user_id)
+            project.owner_id = account.user_id
+            self._project.change_owner(project_id, account.user_id)
 
-        self._unit_work.commit()
+            self._unit_work.commit()
+        except Exception:
+            self._unit_work.rollback()
+            raise
 
         return MemberWithUsername(member=target, username=account.username)

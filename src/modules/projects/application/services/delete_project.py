@@ -25,6 +25,10 @@ class DeleteProjectService:
             raise ProjectPermissionDeniedError
 
         project = found.project
-        project.deleted_at = datetime.now(UTC)
-        self._project.update(project)
-        self._unit_work.commit()
+        try:
+            project.deleted_at = datetime.now(UTC)
+            self._project.update(project)
+            self._unit_work.commit()
+        except Exception:
+            self._unit_work.rollback()
+            raise

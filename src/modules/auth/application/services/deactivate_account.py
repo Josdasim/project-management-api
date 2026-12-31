@@ -26,6 +26,10 @@ class DeactivateAccountService:
         if not self._hasher.verify(current_password, account.password_hash):
             raise InvalidCurrentPasswordError
 
-        self._account.update_status(account.id, AccountStatus.DEACTIVATED)
-        self._refresh_token.revoke_all_for_account(account.id, datetime.now(UTC))
-        self._unit_work.commit()
+        try:
+            self._account.update_status(account.id, AccountStatus.DEACTIVATED)
+            self._refresh_token.revoke_all_for_account(account.id, datetime.now(UTC))
+            self._unit_work.commit()
+        except Exception:
+            self._unit_work.rollback()
+            raise

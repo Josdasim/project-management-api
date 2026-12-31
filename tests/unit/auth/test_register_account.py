@@ -66,9 +66,13 @@ class FakePasswordHasher:
 class FakeUnitOfWork:
     def __init__(self):
         self.commits = 0
+        self.rollbacks = 0
 
     def commit(self):
         self.commits += 1
+
+    def rollback(self):
+        self.rollbacks += 1
 
 
 def make_world(fail_add=False):
@@ -177,3 +181,4 @@ def test_no_confirmar_si_falla_la_creacion_de_la_cuenta():
         register(world)
 
     assert world.unit_work.commits == 0
+    assert world.unit_work.rollbacks == 1

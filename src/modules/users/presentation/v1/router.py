@@ -27,7 +27,10 @@ def read_profile(
     account: Annotated[Account, Depends(get_current_account)],
     service: Annotated[GetProfileService, Depends(get_profile_service)],
 ) -> ProfileResponse:
-    user = service.get(account.user_id)
+    try:
+        user = service.get(account.user_id)
+    except UserNotFoundError:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Usuario no encontrado") from None
 
     return ProfileResponse(
         username=account.username, first_name=user.first_name, last_name=user.last_name
@@ -40,7 +43,11 @@ def update_profile(
     account: Annotated[Account, Depends(get_current_account)],
     service: Annotated[UpdateProfileService, Depends(get_update_profile_service)],
 ) -> ProfileResponse:
-    user = service.update(account.user_id, payload.model_dump(exclude_unset=True))
+    try:
+        user = service.update(account.user_id, payload.model_dump(exclude_unset=True))
+    except UserNotFoundError:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Usuario no encontrado") from None
+
     return ProfileResponse(
         username=account.username, first_name=user.first_name, last_name=user.last_name
     )
