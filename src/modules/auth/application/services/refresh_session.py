@@ -6,7 +6,8 @@ from src.core.unit_of_work import UnitOfWork
 from src.modules.auth.application.interfaces.account_repository import AccountRepository
 from src.modules.auth.application.interfaces.refresh_token_repository import RefreshTokenRepository
 from src.modules.auth.application.interfaces.token_provider import TokenProvider
-from src.modules.auth.domain.entities import AccountStatus, RefreshToken
+from src.modules.auth.domain.entities import RefreshToken
+from src.modules.auth.domain.enums import AccountStatus
 from src.modules.auth.domain.exceptions import InvalidTokenError
 
 
