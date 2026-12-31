@@ -22,6 +22,10 @@ class UpdateProfileService:
         if "last_name" in changes:
             user.last_name = changes["last_name"]
 
-        updated = self._user.update(user)
-        self._unit_work.commit()
+        try:
+            updated = self._user.update(user)
+            self._unit_work.commit()
+        except Exception:
+            self._unit_work.rollback()
+            raise
         return updated
