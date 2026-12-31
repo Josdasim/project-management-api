@@ -1,0 +1,49 @@
+name: Code Quality
+
+on:
+    push:
+        branches:
+            - feature/*
+            - fix/*
+            - tests/*
+            - chore/*
+            - docs/*
+            - refactor/*
+    
+permissions:
+        contents: read
+
+jobs:
+    quality:
+        name: Quality Checks
+        runs-on: ubuntu-latest
+
+        steps:
+            - name: Checkout Code
+              uses: actions/checkout@v7
+            
+            - name: Setup Python
+              uses: actions/setup-python@v7
+              with:
+                python-version: '3.14'
+                cache: pip
+                cache-dependency-path: requirements-dev.txt
+            
+            - name: Install Dependencies
+              run: |
+                python -m pip install --upgrade pip
+                pip install -r requirements-dev.txt
+
+            - name: Run Quality Checks
+              run: make check-quality
+
+            - name: Run Unit Tests
+              run: make test-unit
+
+            - name: Upload Reports
+              if: always()
+              uses: actions/upload-artifact@v7
+              with:
+                name: quality-reports
+                path: reports/
+                if-no-files-found: warn
