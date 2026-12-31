@@ -8,7 +8,6 @@ from src.core.exceptions import register_exception_handlers
 app = FastAPI(
     title="Project Management API",
     description="API REST para la gestion de proyectos, equipos y tareas.",
-    version="0.1.0",
 )
 app.add_middleware(
     CORSMiddleware, allow_origins=settings.cors_origins, allow_methods=["*"], allow_headers=["*"]

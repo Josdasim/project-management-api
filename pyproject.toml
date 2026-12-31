@@ -1,15 +1,4 @@
-[project]
-name = "project-management-api"
-version = "0.1.0"
-description = "API de gestion de proyectos"
-readme = "README.md"
-requires-python = ">=3.14"
-
 # Las dependencias estan en los archivos "requirements.txt" y "requirements-dev.txt"
-
-# Ubicacion del codigo fuente
-[tool.setuptools.packages.find]
-where = ["src"]
 
 # Configuraciones de ruff
 [tool.ruff]
