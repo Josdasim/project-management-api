@@ -23,6 +23,10 @@ class LogoutService:
         if stored is None or stored.revoked_at is not None:
             return
 
-        stored.revoked_at = datetime.now(UTC)
-        self._refresh_token.update(stored)
-        self._unit_work.commit()
+        try:
+            stored.revoked_at = datetime.now(UTC)
+            self._refresh_token.update(stored)
+            self._unit_work.commit()
+        except Exception:
+            self._unit_work.rollback()
+            raise

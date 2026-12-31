@@ -45,15 +45,21 @@ class RegisterAccountService:
         if self._account.email_exists(email):
             raise EmailAlreadyExistsError
 
-        user = self._users.add(User(id=uuid.uuid7(), first_name=first_name, last_name=last_name))
-        account = self._account.add(
-            Account(
-                id=uuid.uuid7(),
-                user_id=user.id,
-                username=username,
-                email=email,
-                password_hash=self._hasher.hash(password),
+        try:
+            user = self._users.add(
+                User(id=uuid.uuid7(), first_name=first_name, last_name=last_name)
             )
-        )
-        self._unit_work.commit()
+            account = self._account.add(
+                Account(
+                    id=uuid.uuid7(),
+                    user_id=user.id,
+                    username=username,
+                    email=email,
+                    password_hash=self._hasher.hash(password),
+                )
+            )
+            self._unit_work.commit()
+        except Exception:
+            self._unit_work.rollback()
+            raise
         return RegistrationResult(user=user, account=account)
