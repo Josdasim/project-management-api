@@ -47,8 +47,12 @@ class ChangeTaskStatusService:
         if status not in ALLOWED_TRANSITIONS[task.status]:
             raise InvalidStatusTransitionError
 
-        task.status = status
-        updated = self._task.update(task)
-        self._unit_work.commit()
+        try:
+            task.status = status
+            updated = self._task.update(task)
+            self._unit_work.commit()
+        except Exception:
+            self._unit_work.rollback()
+            raise
 
         return to_details(self._account, [updated])[0]

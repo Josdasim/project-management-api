@@ -56,18 +56,22 @@ class CreateTaskService:
                 raise TaskPermissionDeniedError
             assignee_id = validate_assignee(self._member, project_id, account)
 
-        task = self._task.add(
-            Task(
-                id=uuid.uuid7(),
-                project_id=project_id,
-                title=title.strip(),
-                description=description,
-                priority=priority,
-                created_by=actor_id,
-                assigned_to=assignee_id,
+        try:
+            task = self._task.add(
+                Task(
+                    id=uuid.uuid7(),
+                    project_id=project_id,
+                    title=title.strip(),
+                    description=description,
+                    priority=priority,
+                    created_by=actor_id,
+                    assigned_to=assignee_id,
+                )
             )
-        )
-        self._unit_work.commit()
+            self._unit_work.commit()
+        except Exception:
+            self._unit_work.rollback()
+            raise
 
         user_ids = [actor_id] if assignee_id is None else [actor_id, assignee_id]
         usernames = {a.user_id: a.username for a in self._account.list_by_user_ids(user_ids)}

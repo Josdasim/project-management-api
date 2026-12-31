@@ -27,5 +27,9 @@ class DeleteTaskService:
         if actor.role not in (ProjectRole.OWNER, ProjectRole.ADMIN):
             raise TaskPermissionDeniedError
 
-        self._task.delete(task)
-        self._unit_work.commit()
+        try:
+            self._task.delete(task)
+            self._unit_work.commit()
+        except Exception:
+            self._unit_work.rollback()
+            raise
