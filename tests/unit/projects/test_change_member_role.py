@@ -80,7 +80,7 @@ class FakeUnitOfWork:
 
     def commit(self):
         self.commits += 1
-        
+
     def rollback(self):
         self.rollbacks += 1
 

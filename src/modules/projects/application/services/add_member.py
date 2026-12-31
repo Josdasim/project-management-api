@@ -48,7 +48,7 @@ class AddMemberService:
 
         now = datetime.now(UTC)
         existing = self._member.get_by_project_and_user(project_id, account.user_id)
-        
+
         if existing is not None and existing.left_at is None:
             raise MemberAlreadyExistsError
 
