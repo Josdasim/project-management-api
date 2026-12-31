@@ -35,7 +35,11 @@ class LeaveProjectService:
             raise ProjectPermissionDeniedError
 
         member = self._member.get_by_project_and_user(project_id, user_id)
-        member.left_at = datetime.now(UTC)
-        self._member.update(member)
-        self._tasks.unassign_member_tasks(project_id, user_id)
-        self._unit_work.commit()
+        try:
+            member.left_at = datetime.now(UTC)
+            self._member.update(member)
+            self._tasks.unassign_member_tasks(project_id, user_id)
+            self._unit_work.commit()
+        except Exception:
+            self._unit_work.rollback()
+            raise

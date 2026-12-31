@@ -39,7 +39,11 @@ class UpdateProjectService:
 
         if "description" in changes:
             project.description = changes["description"]
-        updated = self._project.update(project)
-        self._unit_work.commit()
+        try:
+            updated = self._project.update(project)
+            self._unit_work.commit()
+        except Exception:
+            self._unit_work.rollback()
+            raise
 
         return ProjectWithRole(project=updated, role=found.role)

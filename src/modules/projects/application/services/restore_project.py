@@ -18,8 +18,12 @@ class RestoreProjectService:
         if project.deleted_at is None:
             raise ProjectNotDeletedError
 
-        project.deleted_at = None
-        self._project.update(project)
-        self._unit_work.commit()
+        try:
+            project.deleted_at = None
+            self._project.update(project)
+            self._unit_work.commit()
+        except Exception:
+            self._unit_work.rollback()
+            raise
 
         return self._project.get_by_id_and_member(project_id, user_id)

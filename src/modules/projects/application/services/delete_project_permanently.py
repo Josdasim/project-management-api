@@ -18,5 +18,9 @@ class DeleteProjectPermanentlyService:
         if project.deleted_at is None:
             raise ProjectNotDeletedError
 
-        self._project.delete(project_id)
-        self._unit_work.commit()
+        try:
+            self._project.delete(project_id)
+            self._unit_work.commit()
+        except Exception:
+            self._unit_work.rollback()
+            raise
